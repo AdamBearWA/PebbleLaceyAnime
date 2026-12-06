@@ -47,7 +47,6 @@ top of `src/c/main.c` before building; it pins the clock to that hour.
   `resources/images/*.png`. Run `python3 tools/make_art.py` after editing it.
 - `resources/fonts/` - a subset of Mochiy Pop One (digits, capitals and the
   weekday kanji).
-- `mockups/` - design mockups made while choosing the look.
 
 ## Credits
 
