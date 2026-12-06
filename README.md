@@ -9,15 +9,16 @@ a snack that changes through the day.
 ## Through the day
 
 The lower panel stays black so the characters stand out; the top panel, the
-accent lines and the snack change with the time slot.
+accent lines and the snack change with the time slot. The slots are packed
+into waking hours (about 07:00 to 20:00) so all five are seen each day.
 
 | Time | Snack | Top panel | Screenshot |
 |---|---|---|---|
-| 05:00 - 11:00 | Onigiri | Gold | ![Morning](screenshots/morning-onigiri.png) |
-| 11:00 - 15:00 | Ramen | Orange | ![Lunch](screenshots/lunch-ramen.png) |
-| 15:00 - 18:00 | Dango | Hot pink | ![Afternoon](screenshots/afternoon-dango.png) |
-| 18:00 - 22:00 | Sushi | Red | ![Evening](screenshots/evening-sushi.png) |
-| 22:00 - 05:00 | Pudding | Blue, with stars | ![Night](screenshots/night-pudding.png) |
+| 05:00 - 10:00 | Onigiri | Gold | ![Morning](screenshots/morning-onigiri.png) |
+| 10:00 - 13:00 | Ramen | Orange | ![Lunch](screenshots/lunch-ramen.png) |
+| 13:00 - 16:00 | Dango | Hot pink | ![Afternoon](screenshots/afternoon-dango.png) |
+| 16:00 - 18:00 | Sushi | Red | ![Evening](screenshots/evening-sushi.png) |
+| 18:00 - 05:00 | Pudding | Blue, with stars | ![Night](screenshots/night-pudding.png) |
 
 The time follows the watch's 12h/24h setting. The red stamp shows the weekday in
 kanji (日 月 火 水 木 金 土, Sunday to Saturday).

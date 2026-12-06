@@ -12,14 +12,15 @@ typedef struct {
   bool stars;
 } Slot;
 
+// Slots are packed into waking hours (roughly 07:00 to 20:00) so all five get seen.
 // The lower panel stays black all day so the sprites (which carry a white
 // sticker border) never blend into it; the top panel and line colours change.
 static const Slot SLOTS[] = {
   {5,  RESOURCE_ID_IMAGE_ONIGIRI, 0xFFAA00, 0x000000, 0xFF0000, 0xFFFF55, 0xFFFF00, false},
-  {11, RESOURCE_ID_IMAGE_RAMEN,   0xFF5500, 0x000000, 0xFFFF00, 0xFFAA00, 0xFFAA00, false},
-  {15, RESOURCE_ID_IMAGE_DANGO,   0xFF0055, 0x000000, 0x00FFFF, 0xFF55AA, 0x00FFFF, false},
-  {18, RESOURCE_ID_IMAGE_SUSHI,   0xFF0000, 0x000000, 0xFFFFFF, 0xFF5555, 0xFF0000, false},
-  {22, RESOURCE_ID_IMAGE_PURIN,   0x0055FF, 0x000000, 0xFFFF00, 0x55AAFF, 0x00AAFF, true},
+  {10, RESOURCE_ID_IMAGE_RAMEN,   0xFF5500, 0x000000, 0xFFFF00, 0xFFAA00, 0xFFAA00, false},
+  {13, RESOURCE_ID_IMAGE_DANGO,   0xFF0055, 0x000000, 0x00FFFF, 0xFF55AA, 0x00FFFF, false},
+  {16, RESOURCE_ID_IMAGE_SUSHI,   0xFF0000, 0x000000, 0xFFFFFF, 0xFF5555, 0xFF0000, false},
+  {18, RESOURCE_ID_IMAGE_PURIN,   0x0055FF, 0x000000, 0xFFFF00, 0x55AAFF, 0x00AAFF, true},
 };
 #define NUM_SLOTS ((int)ARRAY_LENGTH(SLOTS))
 #define NIGHT_SLOT (NUM_SLOTS - 1)
