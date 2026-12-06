@@ -12,14 +12,14 @@ typedef struct {
   bool stars;
 } Slot;
 
-// Each slot pairs two strongly contrasting, fully saturated colours: mid-tones
-// and neighbouring hues look washed out on the watch's reflective display.
+// The lower panel stays black all day so the sprites (which carry a white
+// sticker border) never blend into it; the top panel and line colours change.
 static const Slot SLOTS[] = {
-  {5,  RESOURCE_ID_IMAGE_ONIGIRI, 0x0055FF, 0xFFFF00, 0xFF0055, 0x55AAFF, 0xFFFFFF, false},
-  {11, RESOURCE_ID_IMAGE_RAMEN,   0xFF0055, 0x00FFFF, 0xFFFF00, 0xFF55AA, 0xFFFFFF, false},
-  {15, RESOURCE_ID_IMAGE_DANGO,   0xAA00FF, 0x00FF55, 0xFFFF00, 0xFF00FF, 0xFFFFFF, false},
-  {18, RESOURCE_ID_IMAGE_SUSHI,   0xFF0000, 0xFFFF00, 0xFFFFFF, 0xFF5500, 0xFFFFFF, false},
-  {22, RESOURCE_ID_IMAGE_PURIN,   0x5500FF, 0x0000AA, 0x00FFFF, 0xAA55FF, 0x0055FF, true},
+  {5,  RESOURCE_ID_IMAGE_ONIGIRI, 0xFFAA00, 0x000000, 0xFF0000, 0xFFFF55, 0xFFFF00, false},
+  {11, RESOURCE_ID_IMAGE_RAMEN,   0xFF5500, 0x000000, 0xFFFF00, 0xFFAA00, 0xFFAA00, false},
+  {15, RESOURCE_ID_IMAGE_DANGO,   0xFF0055, 0x000000, 0x00FFFF, 0xFF55AA, 0x00FFFF, false},
+  {18, RESOURCE_ID_IMAGE_SUSHI,   0xFF0000, 0x000000, 0xFFFFFF, 0xFF5555, 0xFF0000, false},
+  {22, RESOURCE_ID_IMAGE_PURIN,   0x0055FF, 0x000000, 0xFFFF00, 0x55AAFF, 0x00AAFF, true},
 };
 #define NUM_SLOTS ((int)ARRAY_LENGTH(SLOTS))
 #define NIGHT_SLOT (NUM_SLOTS - 1)
@@ -37,8 +37,8 @@ static const GPoint STARS[] = {
 // Geometry
 #define FOCUS_CENTRE GPoint(147, 172)
 #define FOCUS_LINES 36
-static const GPoint FOOD_ORIGIN = {2, 152};
-static const GPoint HERO_ORIGIN = {94, 114};
+static const GPoint FOOD_ORIGIN = {0, 150};
+static const GPoint HERO_ORIGIN = {90, 111};
 
 static Window *s_window;
 static Layer *s_canvas;
@@ -194,7 +194,7 @@ static void canvas_update(Layer *layer, GContext *ctx) {
                      GTextAlignmentLeft, GColorWhite, 3, 3);
   draw_outlined_text(ctx, s_date, s_date_font, GRect(11, 62, 160, 26),
                      GTextAlignmentLeft, GColorYellow, 2, 0);
-  draw_stamp(ctx, GPoint(176, 82), KANJI[s_wday], slot->stars ? GColorWhite : GColorBlack);
+  draw_stamp(ctx, GPoint(176, 82), KANJI[s_wday], GColorWhite);
 }
 
 // ---------------------------------------------------------------- time

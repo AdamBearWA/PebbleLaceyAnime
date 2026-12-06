@@ -10,7 +10,7 @@ import math
 import os
 import sys
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 S = 4                      # supersample factor
 W, H = 140, 112            # sprite size in watch pixels
@@ -362,14 +362,25 @@ def pebbleize(img, scale=1.0):
     return small
 
 
+def sticker(sprite, border=2):
+    """Adds a white border, so the sprite stands out on any background colour."""
+    padded = Image.new("RGBA", (sprite.width + border * 2, sprite.height + border * 2), (0, 0, 0, 0))
+    padded.alpha_composite(sprite, (border, border))
+    edge = padded.getchannel("A").filter(ImageFilter.MaxFilter(border * 2 + 1))
+    out = Image.new("RGBA", padded.size, (255, 255, 255, 0))
+    out.putalpha(edge)
+    out.alpha_composite(padded)
+    return out
+
+
 FOOD_SCALE = 0.66
 HERO_SCALE = 0.88
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    sprites = [("bakugo", pebbleize(bakugo().img, HERO_SCALE))]
-    sprites += [(name, pebbleize(fn().img, FOOD_SCALE)) for name, fn in FOODS.items()]
+    sprites = [("bakugo", sticker(pebbleize(bakugo().img, HERO_SCALE)))]
+    sprites += [(name, sticker(pebbleize(fn().img, FOOD_SCALE))) for name, fn in FOODS.items()]
     for name, sprite in sprites:
         sprite.save(os.path.join(OUT, name + ".png"))
         print(name, sprite.size)
