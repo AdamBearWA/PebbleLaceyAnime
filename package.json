@@ -1,0 +1,30 @@
+{
+  "name": "lacey-anime",
+  "author": "Adam",
+  "version": "1.0.0",
+  "keywords": ["pebble-app"],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Lacey Anime",
+    "uuid": "8dc20bf0-22e6-4ef5-a905-8793973fdd5d",
+    "sdkVersion": "3",
+    "enableMultiJS": false,
+    "targetPlatforms": ["emery"],
+    "watchapp": { "watchface": true },
+    "messageKeys": [],
+    "resources": {
+      "media": [
+        { "type": "bitmap", "name": "IMAGE_BAKUGO", "file": "images/bakugo.png" },
+        { "type": "bitmap", "name": "IMAGE_ONIGIRI", "file": "images/onigiri.png" },
+        { "type": "bitmap", "name": "IMAGE_RAMEN", "file": "images/ramen.png" },
+        { "type": "bitmap", "name": "IMAGE_DANGO", "file": "images/dango.png" },
+        { "type": "bitmap", "name": "IMAGE_SUSHI", "file": "images/sushi.png" },
+        { "type": "bitmap", "name": "IMAGE_PURIN", "file": "images/purin.png" },
+        { "type": "font", "name": "FONT_TIME_48", "file": "fonts/MochiyPopOne-subset.ttf", "characterRegex": "[0-9:]" },
+        { "type": "font", "name": "FONT_DATE_18", "file": "fonts/MochiyPopOne-subset.ttf", "characterRegex": "[A-Z0-9 ]" },
+        { "type": "font", "name": "FONT_KANJI_18", "file": "fonts/MochiyPopOne-subset.ttf", "characterRegex": "[日月火水木金土]" }
+      ]
+    }
+  }
+}
