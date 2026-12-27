@@ -403,7 +403,9 @@ def kirishima_head():
     for x0, y0, x1, y1 in ((40, 24, 44, 38), (56, 10, 58, 30), (72, 12, 70, 30), (84, 22, 80, 38)):
         c.line([(x0, y0), (x1, y1)], (255, 85, 85), 2, outline=None)
     c.blob(FACE, 5, SKIN, lw=3.5)
-    c.blob([(30, 40), (90, 40), (88, 47), (32, 47)], 1, RED, outline=None)   # hairline
+    hairline = [(31, 47), (31, 38), (89, 38), (89, 47), (84, 42), (78, 46), (72, 41), (66, 45),
+                (60, 40), (54, 45), (48, 41), (42, 46), (36, 42)]
+    c.blob(hairline, 0.5, RED, lw=3)
     for side in (lambda p: p, mirror_x):
         (ex, ey), = side([(47, 61)])
         anime_eye(c, ex, ey, (170, 0, 0), rx=7, ry=7.5, lid=0.18)
@@ -505,14 +507,14 @@ SPARK = (0, 255, 0)
 
 def deku_head():
     c = Canvas(HERO_W, HERO_H)
-    puffs = [(30, 52, 11), (26, 36, 12), (36, 20, 13), (54, 12, 14), (72, 14, 13),
-             (88, 22, 12), (96, 38, 11), (92, 54, 10), (60, 28, 18), (42, 34, 14), (78, 34, 14)]
-    for x, y, r in puffs:
-        c.ellipse(x, y, r, r, DEKU_HAIR, lw=3.5)
-    for x, y, r in puffs:
-        c.ellipse(x, y, r, r, DEKU_HAIR, outline=None)
-    for x, y in ((40, 22), (58, 14), (76, 20), (30, 38), (90, 40)):
-        c.arc(x, y + 4, 5, 4, 200, 320, (0, 170, 85), 2)
+    tufts = []
+    for i in range(17):
+        a = math.radians(165 + i * 210 / 16)
+        r = 44 if i % 2 == 0 else 33
+        tufts.append((60 + r * math.cos(a), 52 + r * 0.9 * math.sin(a)))
+    c.blob(tufts, 4, DEKU_HAIR, lw=3.5)
+    for x0, y0, x1, y1 in ((40, 22, 44, 32), (58, 16, 58, 28), (76, 20, 72, 30)):
+        c.line([(x0, y0), (x1, y1)], (0, 170, 85), 2, outline=None)
     c.blob(FACE, 5, SKIN, lw=3.5)
     fringe = [(32, 50), (34, 38), (60, 32), (86, 38), (88, 50), (80, 44), (72, 50), (64, 42),
               (56, 50), (48, 42), (40, 50)]
@@ -531,9 +533,11 @@ def deku_head():
 def deku():
     c = Canvas(HERO_W, HERO_H)
     # One For All lightning crackling round the raised fist
-    for path in (((96, 66), (104, 58), (100, 54), (110, 44)), ((112, 72), (104, 76), (114, 82)),
-                 ((88, 52), (92, 46), (88, 40))):
-        c.line(list(path), SPARK, 2.2, lw=1.5)
+    for path in (((106, 52), (102, 44), (108, 40), (104, 30)),
+                 ((112, 58), (117, 52), (114, 46)),
+                 ((96, 52), (90, 46), (94, 40), (88, 34)),
+                 ((112, 66), (117, 70), (113, 76))):
+        c.line(list(path), SPARK, 2.4, lw=1.5)
     stance(c, DEKU_SUIT, RED, WHITE)
     c.line([(40, 76), (24, 86)], DEKU_SUIT, 7)
     c.line([(80, 76), (95, 72)], DEKU_SUIT, 7)
@@ -561,8 +565,8 @@ PINK = (255, 85, 170)
 
 def ochako_head():
     c = Canvas(HERO_W, HERO_H)
-    bob = [(20, 80), (18, 44), (30, 20), (60, 10), (90, 20), (102, 44), (100, 80), (88, 74),
-           (86, 50), (34, 50), (32, 74)]
+    bob = [(26, 76), (24, 44), (34, 24), (60, 16), (86, 24), (96, 44), (94, 76), (86, 72),
+           (86, 50), (34, 50), (34, 72)]
     c.blob(bob, 5, OCHAKO_HAIR, lw=3.5)
     c.blob(FACE, 5, SKIN, lw=3.5)
     fringe = [(30, 54), (32, 34), (60, 24), (88, 34), (90, 54), (84, 46), (76, 50), (70, 40),
