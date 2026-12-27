@@ -16,6 +16,10 @@
     "resources": {
       "media": [
         { "type": "bitmap", "name": "IMAGE_BAKUGO", "file": "images/bakugo.png" },
+        { "type": "bitmap", "name": "IMAGE_KIRISHIMA", "file": "images/kirishima.png" },
+        { "type": "bitmap", "name": "IMAGE_SHOTO", "file": "images/shoto.png" },
+        { "type": "bitmap", "name": "IMAGE_DEKU", "file": "images/deku.png" },
+        { "type": "bitmap", "name": "IMAGE_OCHAKO", "file": "images/ochako.png" },
         { "type": "bitmap", "name": "IMAGE_ONIGIRI", "file": "images/onigiri.png" },
         { "type": "bitmap", "name": "IMAGE_RAMEN", "file": "images/ramen.png" },
         { "type": "bitmap", "name": "IMAGE_DANGO", "file": "images/dango.png" },

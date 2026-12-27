@@ -1,11 +1,12 @@
 #include <pebble.h>
 
 // Lacey Anime: a Pebble Time 2 (emery, 200x228) watchface.
-// A diagonal "manga panel" background, a chibi hero, and a snack that
-// changes with the time of day along with the colour scheme.
+// A diagonal "manga panel" background, a chibi hero and a snack, both of
+// which change with the time of day along with the colour scheme.
 
 typedef struct {
   uint8_t from_hour;      // slot starts at this hour (inclusive)
+  uint32_t hero;          // resource id of the hero
   uint32_t food;          // resource id of the snack
   uint32_t top, bottom;   // panel colours (hex)
   uint32_t stripe, streak, focus;
@@ -16,11 +17,11 @@ typedef struct {
 // The lower panel stays black all day so the sprites (which carry a white
 // sticker border) never blend into it; the top panel and line colours change.
 static const Slot SLOTS[] = {
-  {5,  RESOURCE_ID_IMAGE_ONIGIRI, 0xFFAA00, 0x000000, 0xFF0000, 0xFFFF55, 0xFFFF00, false},
-  {10, RESOURCE_ID_IMAGE_RAMEN,   0xFF5500, 0x000000, 0xFFFF00, 0xFFAA00, 0xFFAA00, false},
-  {13, RESOURCE_ID_IMAGE_DANGO,   0xFF0055, 0x000000, 0x00FFFF, 0xFF55AA, 0x00FFFF, false},
-  {16, RESOURCE_ID_IMAGE_SUSHI,   0xFF0000, 0x000000, 0xFFFFFF, 0xFF5555, 0xFF0000, false},
-  {18, RESOURCE_ID_IMAGE_PURIN,   0x0055FF, 0x000000, 0xFFFF00, 0x55AAFF, 0x00AAFF, true},
+  {5,  RESOURCE_ID_IMAGE_BAKUGO,    RESOURCE_ID_IMAGE_ONIGIRI, 0xFFAA00, 0x000000, 0xFF0000, 0xFFFF55, 0xFFFF00, false},
+  {10, RESOURCE_ID_IMAGE_KIRISHIMA, RESOURCE_ID_IMAGE_RAMEN,   0xFF5500, 0x000000, 0xFFFF00, 0xFFAA00, 0xFFAA00, false},
+  {13, RESOURCE_ID_IMAGE_SHOTO,     RESOURCE_ID_IMAGE_DANGO,   0xFF0055, 0x000000, 0x00FFFF, 0xFF55AA, 0x00FFFF, false},
+  {16, RESOURCE_ID_IMAGE_DEKU,      RESOURCE_ID_IMAGE_SUSHI,   0xFF0000, 0x000000, 0xFFFFFF, 0xFF5555, 0xFF0000, false},
+  {18, RESOURCE_ID_IMAGE_OCHAKO,    RESOURCE_ID_IMAGE_PURIN,   0x0055FF, 0x000000, 0xFFFF00, 0x55AAFF, 0x00AAFF, true},
 };
 #define NUM_SLOTS ((int)ARRAY_LENGTH(SLOTS))
 #define NIGHT_SLOT (NUM_SLOTS - 1)
@@ -66,7 +67,9 @@ static void set_slot(int slot) {
   if (slot == s_slot) return;
   s_slot = slot;
   s_cache_valid = false;
+  if (s_hero) gbitmap_destroy(s_hero);
   if (s_food) gbitmap_destroy(s_food);
+  s_hero = gbitmap_create_with_resource(SLOTS[slot].hero);
   s_food = gbitmap_create_with_resource(SLOTS[slot].food);
 }
 
@@ -352,7 +355,6 @@ static void init(void) {
   s_time_font = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_TIME_48));
   s_date_font = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_DATE_18));
   s_kanji_font = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_KANJI_18));
-  s_hero = gbitmap_create_with_resource(RESOURCE_ID_IMAGE_BAKUGO);
 
   s_panel_pts[0] = GPoint(0, 0);
   s_panel_pts[1] = GPoint(200, 0);
@@ -381,7 +383,7 @@ static void deinit(void) {
   tick_timer_service_unsubscribe();
   window_destroy(s_window);
   gpath_destroy(s_panel);
-  gbitmap_destroy(s_hero);
+  if (s_hero) gbitmap_destroy(s_hero);
   if (s_food) gbitmap_destroy(s_food);
   if (s_cache) gbitmap_destroy(s_cache);
   fonts_unload_custom_font(s_time_font);
