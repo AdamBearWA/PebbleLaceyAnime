@@ -3,3 +3,4 @@ node_modules/
 .lock-waf*
 __pycache__/
 mockups/
+.DS_Store

@@ -403,14 +403,16 @@ def kirishima_head():
     for x0, y0, x1, y1 in ((40, 24, 44, 38), (56, 10, 58, 30), (72, 12, 70, 30), (84, 22, 80, 38)):
         c.line([(x0, y0), (x1, y1)], (255, 85, 85), 2, outline=None)
     c.blob(FACE, 5, SKIN, lw=3.5)
-    hairline = [(31, 47), (31, 38), (89, 38), (89, 47), (84, 42), (78, 46), (72, 41), (66, 45),
-                (60, 40), (54, 45), (48, 41), (42, 46), (36, 42)]
-    c.blob(hairline, 0.5, RED, lw=3)
+    front = [(33, 46), (34, 26), (44, 38), (46, 14), (56, 34), (60, 8), (66, 34), (74, 14),
+             (77, 38), (86, 26), (87, 46), (60, 42)]
+    c.blob(front, 0.6, RED, lw=3)
+    for x0, y0, x1, y1 in ((46, 20, 48, 34), (60, 14, 61, 32), (74, 20, 72, 34)):
+        c.line([(x0, y0), (x1, y1)], (255, 85, 85), 1.8, outline=None)
     for side in (lambda p: p, mirror_x):
         (ex, ey), = side([(47, 61)])
         anime_eye(c, ex, ey, (170, 0, 0), rx=7, ry=7.5, lid=0.18)
         c.line(side([(39, 50), (54, 53)]), INK, 2.6, outline=None)          # brows
-    c.line([(43, 52), (45, 70)], INK, 1.4, outline=None)                    # scar over his right eye
+    c.line([(42, 50), (44, 56)], INK, 1.6, outline=None)                    # scar over his right eye
     # wide grin full of shark teeth
     c.blob([(46, 72), (74, 72), (69, 80), (51, 80)], 1.5, INK, outline=None)
     teeth = [(47, 72.5)]
@@ -450,15 +452,18 @@ def kirishima():
 
 def shoto_head():
     c = Canvas(HERO_W, HERO_H)
-    hair = [(22, 66), (24, 30), (40, 14), (60, 10), (80, 14), (96, 30), (98, 66), (88, 52), (32, 52)]
+    hair = [(26, 70), (22, 50), (28, 28), (42, 16), (60, 12), (78, 16), (92, 28), (98, 50), (94, 70),
+            (88, 60), (32, 60)]
     half = lambda colour, x0, x1: (lambda l: l.d.rectangle([sc(x0), 0, sc(x1), sc(HERO_H)], fill=colour))
-    c.blob(hair, 4, WHITE, lw=3.5)
-    c.clipped(lambda m: m.blob(hair, 4, WHITE, outline=None), half(RED, 60, HERO_W))
+    c.blob(hair, 1.5, WHITE, lw=3.5)
+    c.clipped(lambda m: m.blob(hair, 1.5, WHITE, outline=None), half(RED, 60, HERO_W))
     c.blob(FACE, 5, SKIN, lw=3.5)
-    fringe = [(30, 50), (32, 34), (60, 28), (88, 34), (90, 50), (82, 44), (74, 52), (66, 42),
-              (58, 52), (50, 42), (42, 52), (36, 44)]
-    c.blob(fringe, 0.8, WHITE, lw=3.5)
-    c.clipped(lambda m: m.blob(fringe, 0.8, WHITE, outline=None), half(RED, 60, HERO_W))
+    fringe = [(28, 62), (30, 36), (60, 26), (90, 36), (92, 62), (86, 50), (80, 58), (74, 44),
+              (66, 54), (61, 40), (54, 54), (46, 44), (40, 58), (34, 50)]
+    c.blob(fringe, 0.6, WHITE, lw=3.5)
+    c.clipped(lambda m: m.blob(fringe, 0.6, WHITE, outline=None), half(RED, 60, HERO_W))
+    for x0, y0, x1, y1 in ((40, 32, 44, 44), (78, 32, 74, 44)):           # strand lines
+        c.line([(x0, y0), (x1, y1)], (170, 170, 170) if x0 < 60 else (170, 0, 0), 1.4, outline=None)
     c.line([(60, 30), (60, 48)], (170, 170, 170), 1.2, outline=None)       # parting
     # burn scar around his left eye
     c.clipped(lambda m: m.blob(FACE, 5, WHITE, outline=None),
@@ -501,7 +506,7 @@ def shoto():
 # --- Deku: messy green curls, freckles, green suit, red shoes, green lightning
 
 DEKU_HAIR = (0, 85, 0)
-DEKU_SUIT = (0, 170, 85)
+DEKU_SUIT = (0, 85, 85)
 SPARK = (0, 255, 0)
 
 
@@ -539,11 +544,15 @@ def deku():
                  ((112, 66), (117, 70), (113, 76))):
         c.line(list(path), SPARK, 2.4, lw=1.5)
     stance(c, DEKU_SUIT, RED, WHITE)
+    for x in (47, 73):
+        c.ellipse(x, 111, 4, 3, BLACK, lw=1.5)                              # knee pads
     c.line([(40, 76), (24, 86)], DEKU_SUIT, 7)
     c.line([(80, 76), (95, 72)], DEKU_SUIT, 7)
     c.blob(TORSO, 3, DEKU_SUIT)
-    lines = lambda l: (l.line([(60, 70), (60, 102)], BLACK, 3, outline=None),
-                       l.line([(38, 84), (82, 84)], BLACK, 2, outline=None))
+    lines = lambda l: (l.line([(60, 70), (60, 102)], (0, 170, 85), 2.5, outline=None),
+                       l.line([(38, 84), (82, 84)], (0, 170, 85), 2, outline=None),
+                       l.line([(44, 72), (52, 84)], BLACK, 2, outline=None),
+                       l.line([(76, 72), (68, 84)], BLACK, 2, outline=None))
     c.clipped(lambda m: m.blob(TORSO, 3, WHITE, outline=None), lines)
     c.line([(46, 101), (74, 101)], (170, 170, 170), 3, lw=2)
     for x in (52, 68):
@@ -565,9 +574,9 @@ PINK = (255, 85, 170)
 
 def ochako_head():
     c = Canvas(HERO_W, HERO_H)
-    bob = [(26, 76), (24, 44), (34, 24), (60, 16), (86, 24), (96, 44), (94, 76), (86, 72),
-           (86, 50), (34, 50), (34, 72)]
-    c.blob(bob, 5, OCHAKO_HAIR, lw=3.5)
+    bob = [(30, 82), (22, 66), (24, 40), (36, 22), (60, 14), (84, 22), (96, 40), (98, 66),
+           (90, 82), (84, 76), (86, 50), (34, 50), (36, 76)]
+    c.blob(bob, 6, OCHAKO_HAIR, lw=3.5)
     c.blob(FACE, 5, SKIN, lw=3.5)
     fringe = [(30, 54), (32, 34), (60, 24), (88, 34), (90, 54), (84, 46), (76, 50), (70, 40),
               (60, 46), (50, 40), (44, 50), (36, 46)]
@@ -577,7 +586,7 @@ def ochako_head():
         (ex, ey), = side([(47, 62)])
         anime_eye(c, ex, ey, (170, 85, 0), rx=7.5, ry=9)
         (bx, by), = side([(44, 72)])
-        c.ellipse(bx, by, 5, 3, BLUSH, outline=None)
+        c.ellipse(bx, by, 5, 3.5, BLUSH, outline=None)
     for x0, y0, x1, y1 in ((46, 28, 50, 38), (66, 26, 68, 36)):
         c.line([(x0, y0), (x1, y1)], (255, 170, 85), 2, outline=None)
     c.d.pieslice([sc(54), sc(71), sc(66), sc(81)], 0, 180, fill=INK)          # happy open smile
