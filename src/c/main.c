@@ -1,7 +1,7 @@
 #include <pebble.h>
 
 // Lacey Anime: a Pebble Time 2 (emery, 200x228) watchface.
-// A diagonal "manga panel" background, a chibi hero, and a snack that
+// A diagonal "manga panel" background, a hero, and a snack that
 // changes with the time of day along with the colour scheme.
 
 typedef struct {
