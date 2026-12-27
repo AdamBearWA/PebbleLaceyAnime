@@ -1,31 +1,31 @@
 # Lacey Anime
 
 A watchface for the Pebble Time 2 (`emery`, 200x228, 64 colours): a manga-panel
-background with the time, the date and a kanji weekday stamp, a chibi Bakugo, and
-a snack that changes through the day.
+background with the time, the date and a kanji weekday stamp, and a chibi hero
+and a snack that change through the day.
 
 ![The watchface at five times of day](screenshots/all-day.png)
 
 ## Through the day
 
 The lower panel stays black so the characters stand out; the top panel, the
-accent lines and the snack change with the time slot. The slots are packed
+accent lines, the hero and the snack change with the time slot. The slots are packed
 into waking hours (about 07:00 to 20:00) so all five are seen each day.
 
-| Time | Snack | Top panel | Screenshot |
-|---|---|---|---|
-| 05:00 - 10:00 | Onigiri | Gold | ![Morning](screenshots/morning-onigiri.png) |
-| 10:00 - 13:00 | Ramen | Orange | ![Lunch](screenshots/lunch-ramen.png) |
-| 13:00 - 16:00 | Dango | Hot pink | ![Afternoon](screenshots/afternoon-dango.png) |
-| 16:00 - 18:00 | Sushi | Red | ![Evening](screenshots/evening-sushi.png) |
-| 18:00 - 05:00 | Pudding | Blue, with stars | ![Night](screenshots/night-pudding.png) |
+| Time | Hero | Snack | Top panel | Screenshot |
+|---|---|---|---|---|
+| 05:00 - 10:00 | Bakugo | Onigiri | Gold | ![Morning](screenshots/morning-onigiri.png) |
+| 10:00 - 13:00 | Kirishima | Ramen | Orange | ![Lunch](screenshots/lunch-ramen.png) |
+| 13:00 - 16:00 | Shoto | Dango | Hot pink | ![Afternoon](screenshots/afternoon-dango.png) |
+| 16:00 - 18:00 | Deku | Sushi | Red | ![Evening](screenshots/evening-sushi.png) |
+| 18:00 - 05:00 | Ochako | Pudding | Blue, with stars | ![Night](screenshots/night-pudding.png) |
 
 The time follows the watch's 12h/24h setting. The red stamp shows the weekday in
 kanji (日 月 火 水 木 金 土, Sunday to Saturday).
 
-The screenshots come from the Pebble emulator, which shows colours roughly as
-the watch's reflective display renders them, so they look softer than the same
-colours on a backlit monitor.
+The screenshots were taken on the watch with `pebble screenshot`, which shows
+colours roughly as the reflective display renders them, so they look softer than
+the same colours on a backlit monitor.
 
 ## Build and install
 
