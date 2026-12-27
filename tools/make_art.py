@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the hero and kawaii food sprites in resources/images/.
+"""Generates the chibi hero and kawaii food sprites in resources/images/.
 
 Everything is drawn 4x oversized, shrunk, then snapped to the Pebble
 64-colour palette with 1-bit transparency.
@@ -240,12 +240,51 @@ HAIR = (255, 255, 170)
 SKIN = (255, 170, 170)
 ORANGE = (255, 85, 0)
 GAUNTLET = (85, 170, 0)
-SUIT = (85, 85, 85)
-SUIT_HI = (170, 170, 170)
-SKIN_LO = (255, 170, 85)
-HAIR_LO = (255, 255, 85)
-HAIR_HI = WHITE
 HERO_W, HERO_H = 120, 128
+
+
+HEAD_SCALE = 0.82
+
+
+def bakugo_head():
+    """Head on its own canvas, so it can be shrunk onto the body."""
+    c = Canvas(HERO_W, HERO_H)
+    mirror = lambda points: [(HERO_W - x, y) for x, y in points]
+    both = (lambda p: p, mirror)
+
+    # back hair: a ring of spikes around the head
+    spikes = []
+    for i in range(22):
+        a = math.radians(158 + i * 224 / 21)
+        r = 54 if i % 2 == 0 else 32
+        spikes.append((60 + r * math.cos(a), 50 + r * 0.95 * math.sin(a)))
+    c.blob(spikes, 0.6, HAIR, lw=3.5)
+
+    # angular face
+    c.blob([(33, 44), (87, 44), (86, 62), (75, 77), (60, 82), (45, 77), (34, 62)], 5, SKIN, lw=3.5)
+    # mask: flares at the sides, and a band that dips into a scowl
+    for side in both:
+        c.blob(side([(34, 56), (6, 42), (20, 58), (4, 70), (34, 67)]), 1, ORANGE)
+        c.blob(side([(34, 59), (16, 52), (25, 60), (15, 66), (34, 65)]), 0.5, BLACK, outline=None)
+    c.blob([(30, 53), (57, 62), (63, 62), (90, 53), (88, 67), (64, 70), (56, 70), (32, 67)],
+           1, BLACK, outline=None)
+    for side in both:
+        c.blob(side([(37, 57.5), (55, 63), (54, 69), (39, 68)]), 0.8, WHITE, outline=None)
+        c.blob(side([(45, 60.5), (52, 62.5), (52, 68.5), (45, 68.2)]), 0.8, (255, 0, 0), outline=None)
+        (ix, iy), = side([(48.6, 65)])
+        c.ellipse(ix, iy, 1.5, 1.8, BLACK, outline=None)
+    # cocky open-mouthed smirk
+    c.blob([(48, 75), (73, 72), (70, 80), (57, 81)], 1.5, INK, outline=None)
+    c.blob([(50.5, 75.4), (71, 73.2), (70, 76.2), (51.5, 77.8)], 0.5, WHITE, outline=None)
+
+    # fringe
+    fringe = [(27, 56), (30, 34), (60, 24), (90, 34), (93, 56), (85, 45), (79, 56), (71, 44),
+              (63, 57), (55, 44), (47, 56), (40, 45), (34, 54)]
+    c.blob(fringe, 0.6, HAIR, lw=3.5)
+    c.blob([(34, 36), (60, 22), (86, 36), (80, 40), (40, 40)], 3, HAIR, outline=None)
+    for x0, y0, x1, y1 in ((44, 30, 48, 40), (60, 26, 60, 38), (76, 30, 72, 40)):
+        c.line([(x0, y0), (x1, y1)], (255, 255, 85), 2, outline=None)
+    return c
 
 
 def gauntlet(c, elbow, wrist, width=15):
@@ -270,90 +309,38 @@ def star(cx, cy, r_out, r_in, n, phase=0.0):
 
 
 def bakugo():
-    """Semi-realistic hero: proper head-to-body ratio, cel shading, sharp face."""
     c = Canvas(HERO_W, HERO_H)
-    mirror = lambda p: [(HERO_W - x, y) for x, y in p]
-    both = (lambda p: p, mirror)
+    # explosion going off behind the raised fist
+    c.blob(star(106, 56, 13, 6, 8, 0.2), 0.5, ORANGE)
+    c.blob(star(106, 56, 7, 3, 8, 0.2), 0.5, (255, 255, 0), outline=None)
 
-    # explosion flicker behind the raised fist
-    c.blob(star(102, 36, 10, 4.5, 8, 0.35), 0.4, ORANGE)
-    c.blob(star(102, 36, 5, 2, 8, 0.35), 0.4, (255, 255, 0), outline=None)
+    # legs in a wide stance, boots
+    for hip, foot in (((52, 102), (40, 120)), ((68, 102), (80, 120))):
+        c.line([hip, foot], (85, 85, 85), 9)
+        c.ellipse(foot[0] + (-2 if foot[0] < 60 else 2), 123, 8, 4, BLACK, lw=2)
+        c.line([(foot[0] - 7, 125.5), (foot[0] + 7, 125.5)], ORANGE, 2, outline=None)
+    # upper arms
+    c.line([(40, 76), (24, 86)], SKIN, 7)
+    c.line([(80, 76), (95, 84)], SKIN, 7)
+    # torso: broad shoulders, orange X, belt
+    torso = [(38, 72), (82, 72), (74, 100), (46, 100)]
+    c.blob(torso, 3, BLACK)
 
-    # braced legs, heavy boots with orange soles
-    for hip, knee, foot in (((52, 90), (45, 106), (42, 119)),
-                            ((68, 90), (75, 106), (78, 119))):
-        c.line([hip, knee], SUIT, 9)
-        c.line([knee, foot], SUIT, 8)
-        c.ellipse(foot[0] + (-2 if foot[0] < 60 else 2), 122, 8, 4, BLACK, lw=2)
-        c.line([(foot[0] - 7, 124.5), (foot[0] + 7, 124.5)], ORANGE, 2, outline=None)
-
-    # torso: broad shoulders tapering to the belt
-    torso = [(38, 50), (82, 50), (76, 92), (44, 92)]
-    c.blob(torso, 4, SUIT)
-
-    # arms: left fist low and back, right fist raised
-    c.line([(40, 54), (29, 70)], SUIT, 7)
-    c.line([(29, 70), (25, 83)], SUIT, 6)
-    c.line([(80, 54), (92, 66)], SUIT, 7)
-    c.line([(92, 66), (97, 52)], SUIT, 6)
-
-    # orange X harness clipped to the suit, collar, belt and buckle
     def cross(l):
-        l.line([(42, 54), (72, 92)], ORANGE, 4, outline=None)
-        l.line([(78, 54), (48, 92)], ORANGE, 4, outline=None)
-    c.clipped(lambda m: m.blob(torso, 4, WHITE, outline=None), cross)
-    c.line([(52, 52), (68, 52)], ORANGE, 3)
-    c.line([(45, 91), (75, 91)], SUIT_HI, 2.5, lw=2)
-    c.ellipse(60, 91, 2.5, 2.5, ORANGE, lw=2)
+        l.line([(40, 70), (72, 104)], ORANGE, 4, outline=None)
+        l.line([(80, 70), (48, 104)], ORANGE, 4, outline=None)
+    c.clipped(lambda m: m.blob(torso, 3, WHITE, outline=None), cross)
+    c.line([(46, 101), (74, 101)], (170, 170, 170), 3, lw=2)
+    c.ellipse(60, 101, 3, 3, (255, 0, 0), lw=2)
+    c.line([(55, 69), (65, 69)], ORANGE, 5)
+    # one fist low, one raised
+    gauntlet(c, (24, 86), (13, 102))
+    gauntlet(c, (95, 86), (104, 74))
 
-    # grenade gauntlets on both forearms
-    gauntlet(c, (29, 70), (25, 83), width=11)
-    gauntlet(c, (92, 66), (97, 52), width=11)
-
-    # neck, then the fan of long spikes behind the skull
-    c.line([(56, 44), (64, 44)], SKIN, 8, outline=None)
-    spikes = []
-    for i in range(13):
-        a = math.radians(180 + i * 15)
-        r = 30 if i % 2 == 0 else 21
-        spikes.append((60 + r * math.cos(a), 34 + r * math.sin(a)))
-    c.blob(spikes, 1, HAIR, lw=3)
-
-    # angular face with a hard jaw
-    face = [(47, 26), (73, 26), (74, 34), (68, 44), (60, 48), (52, 44), (46, 34)]
-    c.blob(face, 2, SKIN, lw=3)
-
-    # cel shadow: shaded side of the face and under the fringe
-    def face_shade(l):
-        l.blob([(64, 20), (80, 20), (80, 52), (62, 52)], 0, SKIN_LO, outline=None)
-        l.blob([(42, 20), (80, 20), (80, 27), (42, 27)], 0, SKIN_LO, outline=None)
-    c.clipped(lambda m: m.blob(face, 2, WHITE, outline=None), face_shade)
-
-    # fringe of downward points over the brow
-    fringe = [(44, 26), (46, 17), (53, 19), (60, 15), (67, 19), (74, 17), (76, 26),
-              (71, 28), (67, 25), (62, 29), (57, 25), (52, 29), (48, 26)]
-    c.blob(fringe, 0.8, HAIR, lw=3)
-
-    # hair cel shading: shadow under the spikes, highlights on the crowns
-    def hair_shade(l):
-        l.blob([(64, 0), (100, 0), (100, 40), (64, 40)], 0, HAIR_LO, outline=None)
-        for x0, y0, x1, y1 in ((50, 10, 55, 18), (60, 7, 60, 16), (70, 10, 65, 18)):
-            l.line([(x0, y0), (x1, y1)], HAIR_HI, 2, outline=None)
-    hair_shape = lambda m: (m.blob(spikes, 1, WHITE, outline=None),
-                            m.blob(fringe, 0.8, WHITE, outline=None))
-    c.clipped(hair_shape, hair_shade)
-
-    # angry brows over narrow red eyes
-    for side in both:
-        c.line(side([(49, 29), (56.5, 31)]), INK, 2.5, outline=None)
-        c.blob(side([(49, 31.5), (56, 32.5), (55, 35.5), (49, 34.5)]), 0.5, (255, 0, 0), outline=None)
-        c.blob(side([(52.5, 32), (55.5, 32.6), (55, 35.2), (52.5, 34.8)]), 0.3, BLACK, outline=None)
-        (ex, ey), = side([(50.2, 32.4)])
-        c.ellipse(ex, ey, 0.8, 0.8, WHITE, outline=None)
-    # nose shadow and a gritted scowl
-    c.line([(60, 36.5), (61.5, 38.5)], SKIN_LO, 1.5, outline=None)
-    c.blob([(52, 41), (68, 40), (66, 45.5), (54, 45.5)], 1.2, INK, outline=None)
-    c.blob([(53, 41.6), (67, 40.8), (66.4, 42.6), (53.6, 43.2)], 0.4, WHITE, outline=None)
+    head = bakugo_head().img
+    head = head.resize((int(head.width * HEAD_SCALE), int(head.height * HEAD_SCALE)), Image.LANCZOS)
+    c.img.alpha_composite(head, ((c.img.width - head.width) // 2, sc(-1)))
+    c.d = ImageDraw.Draw(c.img)
     return c
 
 

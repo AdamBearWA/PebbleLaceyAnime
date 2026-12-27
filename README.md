@@ -1,7 +1,7 @@
 # Lacey Anime
 
 A watchface for the Pebble Time 2 (`emery`, 200x228, 64 colours): a manga-panel
-background with the time, the date and a kanji weekday stamp, Bakugo, and
+background with the time, the date and a kanji weekday stamp, a chibi Bakugo, and
 a snack that changes through the day.
 
 ![The watchface at five times of day](screenshots/all-day.png)
