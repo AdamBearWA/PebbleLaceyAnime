@@ -410,7 +410,7 @@ def kirishima_head():
         c.line([(x0, y0), (x1, y1)], (255, 85, 85), 1.8, outline=None)
     for side in (lambda p: p, mirror_x):
         (ex, ey), = side([(47, 61)])
-        anime_eye(c, ex, ey, (170, 0, 0), rx=7, ry=7.5, lid=0.18)
+        c.arc(ex, ey + 2, 6.5, 4.5, 200, 340, INK, 2.6)                     # eyes closed
         c.line(side([(39, 50), (54, 53)]), INK, 2.6, outline=None)          # brows
     c.line([(42, 50), (44, 56)], INK, 1.6, outline=None)                    # scar over his right eye
     # wide grin full of shark teeth
@@ -426,8 +426,8 @@ def kirishima_head():
 def kirishima():
     c = Canvas(HERO_W, HERO_H)
     stance(c, BLACK, (170, 0, 0), (255, 170, 0))
-    c.line([(40, 76), (26, 84)], SKIN, 7)
-    c.line([(80, 76), (94, 84)], SKIN, 7)
+    c.line([(40, 76), (31, 92)], SKIN, 7)                                   # arms hanging down
+    c.line([(80, 76), (89, 92)], SKIN, 7)
     c.blob(TORSO, 3, SKIN)
     for y in (86, 93):                                                       # abs
         c.line([(52, y), (68, y)], (255, 85, 85), 1.4, outline=None)
@@ -436,14 +436,14 @@ def kirishima():
     c.ellipse(60, 101, 3, 3, (255, 170, 0), lw=2)
     for x in (40, 80):                                                       # shoulder guards
         c.ellipse(x, 73, 6, 4, RED, lw=2)
-    # hardened forearms: jagged grey rock
-    for elbow, wrist in (((26, 84), (20, 70)), ((94, 84), (100, 70))):
+    # hardened forearms: jagged grey rock, fists at his sides
+    for elbow, wrist in (((31, 92), (28, 104)), ((89, 92), (92, 104))):
         c.line([elbow, wrist], (170, 170, 170), 10)
         mx, my = (elbow[0] + wrist[0]) / 2, (elbow[1] + wrist[1]) / 2
-        c.line([(mx - 4, my - 2), (mx + 1, my), (mx + 4, my - 3)], (85, 85, 85), 1.4, outline=None)
-        jag = star(wrist[0], wrist[1] - 4, 9, 6, 6, 0.3)
+        c.line([(mx - 3, my - 2), (mx, my + 1), (mx + 3, my - 1)], (85, 85, 85), 1.4, outline=None)
+        jag = star(wrist[0], wrist[1] + 4, 9, 6, 6, 0.3)
         c.blob(jag, 0.4, (170, 170, 170), lw=2.5)
-        c.line([(wrist[0] - 3, wrist[1] - 6), (wrist[0] + 2, wrist[1] - 2)], (85, 85, 85), 1.4, outline=None)
+        c.line([(wrist[0] - 3, wrist[1] + 2), (wrist[0] + 2, wrist[1] + 6)], (85, 85, 85), 1.4, outline=None)
     attach_head(c, kirishima_head())
     return c
 
